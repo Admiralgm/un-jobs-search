@@ -37,7 +37,7 @@ When `browser_navigate` fails with stale tab UUID:
 
 ## Subagent Parallelization (BLOCKED)
 
-`delegate_task` ignores `model:` field — all subagents route to Ring-2.6-1T (no longer free).
+`delegate_task` ignores `model:` field — all subagents route to Nemotron 3.5 Lightning (no longer free).
 Tried: minimax-m2.5:free, kimi-k2.6:free, deepseek-v4-flash:free — all HTTP 404.
 
 **Workaround**: User manually assigns batches to separate agent sessions.

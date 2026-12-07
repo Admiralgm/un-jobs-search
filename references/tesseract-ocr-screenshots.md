@@ -2,11 +2,11 @@
 
 ## When to Use
 When browser_navigate renders content but the accessibility tree doesn't capture it,
-or when vision_analyze is unavailable (non-vision models like owl-alpha).
+or when vision_analyze is unavailable (non-vision models like Nemotron 3.5 Lightning).
 
 ## Installation
 Pre-installed on this system:
-- Binary: /usr/local/bin/tesseract
+- Binary: /opt/homebrew/bin/tesseract
 - Version: 5.5.2
 - Languages: eng (English), osd (orientation detection), snum (numbers)
 
@@ -30,7 +30,7 @@ cat /tmp/ocr_output.txt
   Digital Program Analyst, Product Owner, Programming Specialist
 
 ## Limitations
-- Current model (owl-alpha) does NOT support vision/image input
+- Current model (Nemotron 3.5 Lightning) does NOT support vision/image input
 - `vision_analyze` and `browser_vision` fail with 404 on non-vision models
 - Tesseract is the only OCR option without vision model
 - Accuracy depends on screenshot quality and text size

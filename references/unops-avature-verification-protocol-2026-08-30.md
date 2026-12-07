@@ -45,3 +45,34 @@ the full job card including:
 - 15-page click sweep → false negative ("NOT_FOUND" on all pages).
 - Form-search JS injection → input never registered.
 - Direct JobDetail URL → **vacancy found, deadline 01-Sep-2026, live.**
+
+## Cheapest route first — one rendered fetch, no Camoufox tab
+
+The JobDetail card comes back complete through a rendering extractor
+(`web_extract`, or `browser_navigate` + `document.body.innerText`): the whole
+`General Information` block plus the JD body. Raw `curl` still returns only the
+CSS shell, so the ordering is: **rendered fetch FIRST, Camoufox tab only if that
+comes back as a shell.** One call then covers the legal gates, the lane check and
+every scoring requirement, and the ~10–15-tab Camoufox budget stays for portals
+that genuinely need a browser.
+
+## `Vacancy Type` is a hard legal gate
+
+Read `Vacancy Type` in the SAME card pass as `Contract Type`:
+
+| Field | Value | Consequence |
+|---|---|---|
+| Contract Type | `ICA - LICA - …` | local contract at that duty station → legal FAIL off-station |
+| Contract Type | `ICA - IICA - …` | international → stays open |
+| Vacancy Type | `Internal candidates only` | closed to external applicants → `INELIGIBLE`; no scoring pass, no row |
+
+`Vacancy Type` appears in neither the search listing nor a saved JD that captured
+only the shell, so an internal-only post can survive a wave looking like a strong
+find. Read Position Title / Job Category / Duty Station / Seniority / ICS Level /
+Contract Type / Vacancy Type / Posting End Date in that one pass.
+
+## The scraper's "ICT JDs" line is a save count, not a lane verdict
+
+`DONE: N new ICT JDs saved` does not mean the postings are ICT. Read the card's
+Position Title before any scoring pass; the title-only triage helper can repeat the
+same misclassification when the title carries no ICT stem.
